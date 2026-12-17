@@ -221,3 +221,44 @@ nav a:hover {
     border-radius: 5px;
     cursor: pointer;
 }
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  max-width: 400px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9999px;
+  padding: 4px 6px 4px 16px;
+  background-color: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-bar:focus-within {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.search-bar input[type="search"] {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 1rem;
+  color: #0f172a;
+}
+
+.search-bar button {
+  border: none;
+  border-radius: 9999px;
+  padding: 8px 16px;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.search-bar button:hover {
+  background-color: #1d4ed8;
+}   
+
