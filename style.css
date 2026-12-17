@@ -22,6 +22,7 @@ h1,h2 {
     display: flex;
     background-color: black;
     padding: 1% 10%;
+    box-sizing: border-box;
 }
 
 .image {
@@ -29,7 +30,7 @@ h1,h2 {
     height: 120px;
 }
 
-.recherche{
+.recherche, .panier{
     display: flex;
     justify-content: space-around;
 }
@@ -104,6 +105,7 @@ nav a:hover {
 }
 
 .nom {
+    text-decoration: none;
     background-color: #e0001c;
     display: inline-block;
     padding: 5px 25px 5px 10px!important;
@@ -111,9 +113,11 @@ nav a:hover {
     font-size: 24px;
     clip-path: polygon(0 0, 100% 0, 90% 100%, 0 100%);
     white-space: nowrap;
+    width: fit-content;
 }
 
 .nouveautes {
+    text-decoration: none;
     background-color: #e0001c;
     display: inline-block;
     padding: 5px 25px 5px 10px!important;
@@ -175,10 +179,6 @@ nav a:hover {
     flex-wrap: wrap;
     justify-content: center;
     gap: 20px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
     max-width: 1500px;
     margin: 0 auto;
 }
@@ -213,52 +213,180 @@ nav a:hover {
     font-weight: bold;
 }
 
-.carte-livre button {
+.bouton {
+    display: inline-block;
+    text-decoration: none;
     background-color: #FF5A4D;
     color: white;
     border: none;
     padding: 10px 15px;
     border-radius: 5px;
     cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: background-color 0.2s, transform 0.2s;
 }
 
-.search-bar {
-  display: flex;
-  align-items: center;
-  max-width: 400px;
-  border: 1px solid #cbd5e1;
-  border-radius: 9999px;
-  padding: 4px 6px 4px 16px;
-  background-color: #ffffff;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+.bouton:hover {
+    background-color: #e34438;
+    transform: scale(1.05);
 }
 
-.search-bar:focus-within {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+a.bouton {
+    display: inline-block !important;
+    background-color: #FF5A4D !important;
+    color: white !important;
+    text-decoration: none !important;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 15px;
+    transition: 0.2s;
 }
 
-.search-bar input[type="search"] {
-  flex: 1;
-  border: none;
-  outline: none;
-  background: transparent;
-  font-size: 1rem;
-  color: #0f172a;
+a.bouton:hover {
+    background-color: #d94136 !important;
+    transform: scale(1.05);
 }
 
-.search-bar button {
-  border: none;
-  border-radius: 9999px;
-  padding: 8px 16px;
-  background-color: #2563eb;
-  color: #ffffff;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
+main.fiche-produit {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 50px;
+    padding: 50px;
 }
 
-.search-bar button:hover {
-  background-color: #1d4ed8;
-}   
+.fiche-produit .image-produit img {
+    width: 300px;
+    height: auto;
+    object-fit: contain;
+}
 
+.fiche-produit .informations-produit {
+    padding: 30px;
+    background-color: #1C1E28;
+    color: #F4EFE3;
+    border-radius: 10px;
+}
+
+
+.admin-livres {
+    padding: 40px;
+}
+
+.admin-livres table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #1C1E28;
+}
+
+.admin-livres th,
+.admin-livres td {
+    padding: 15px;
+    border: 1px solid #2D303D;
+    text-align: center;
+}
+
+.admin-livres th {
+    background-color: #2D303D;
+    color: #FF5A4D;
+}
+
+.admin-livres img {
+    width: 60px;
+    height: 80px;
+    object-fit: contain;
+}
+
+
+.ajout-livre {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #1C1E28;
+    border-radius: 10px;
+}
+
+.ajout-livre h1 {
+    color: #FF5A4D;
+    text-align: center;
+}
+
+.ajout-livre form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ajout-livre label {
+    font-weight: bold;
+}
+
+.ajout-livre input,
+.ajout-livre select {
+    padding: 12px;
+    border-radius: 5px;
+    border: 1px solid #2D303D;
+    background-color: #12131A;
+    color: #F4EFE3;
+}
+
+.ajout-livre button {
+    margin-top: 15px;
+    padding: 12px;
+    background-color: #FF5A4D;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.ajout-livre button:hover {
+    background-color: #d94136;
+}
+
+.message-erreur {
+    color: #FF5A4D;
+}
+
+.message-succes {
+    color: #4CAF50;
+}
+
+.connexion {
+    padding-bottom: 10px;
+}
+
+.marge {
+    padding: 10px 10%;
+}
+
+.gestion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.gestion h1 {
+    margin: 0;
+}
+
+.gestion a {
+    margin-left: auto;
+}
+
+.marge-bouton {
+    margin-bottom: 10px;
+}
+
+.panier {
+    display: flex;
+    flex-direction: column;
+}
+
+.cote {
+    padding: 5px 67%;
+}
